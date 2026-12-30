@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlateVision | Number Plate Recognition</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+            <div>
+                <h2>PlateVision</h2>
+                <span>Recognition Studio</span>
+            </div>
+        </div>
+
+        <div class="nav-heading">WORKSPACE</div>
+
+        <nav>
+            <a href="#home" class="nav-link active">
+                <span>◈</span> Dashboard
+            </a>
+
+            <a href="#upload" class="nav-link">
+                <span>＋</span> Upload Image
+            </a>
+
+            <a href="#results" class="nav-link">
+                <span>▦</span> Processing Results
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-status">
+                <span class="status-dot"></span>
+                System Ready
+            </div>
+
+            <p>OpenCV + Tesseract OCR</p>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content" id="home">
+
+        <header class="topbar">
+
+            <div>
+                <p class="breadcrumb">WORKSPACE / DASHBOARD</p>
+                <h2>Dashboard</h2>
+            </div>
+
+            <div class="top-status">
+                <span class="status-dot"></span>
+                Online
+            </div>
+
+        </header>
+
+
+        <section class="welcome">
+
+            <div>
+                <span class="eyebrow">COMPUTER VISION SYSTEM</span>
+
+                <h1>Vehicle Number Plate<br>
+                    <span>Recognition Studio.</span>
+                </h1>
+
+                <p>
+                    Upload a vehicle image and extract its
+                    registration number using OpenCV image
+                    processing and OCR technology.
+                </p>
+            </div>
+
+            <div class="hero-icon">
+                <div class="scan-circle">
+                    <span>⌗</span>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS -->
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">▧</div>
+                <div>
+                    <p>Processing Engine</p>
+                    <h3>OpenCV</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">⌗</div>
+                <div>
+                    <p>Detection Method</p>
+                    <h3>Edge Detection</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">Aa</div>
+                <div>
+                    <p>Text Recognition</p>
+                    <h3>Tesseract OCR</h3>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- UPLOAD -->
+
+        <section class="upload-section" id="upload">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">START PROCESSING</span>
+                    <h2>Upload Vehicle Image</h2>
+                    <p>Select an image to begin number plate recognition.</p>
+                </div>
+
+                <span class="step-label">STEP 01</span>
+            </div>
+
+            <form action="/upload"
+                  method="POST"
+                  enctype="multipart/form-data">
+
+                <label for="vehicle_image" class="drop-zone">
+
+                    <div class="upload-icon">↑</div>
+
+                    <h3>Drop your vehicle image here</h3>
+
+                    <p>or click below to browse your computer</p>
+
+                    <span class="browse-button">
+                        Browse Files
+                    </span>
+
+                    <div class="file-info">
+                        Supported formats: JPG, JPEG, PNG
+                    </div>
+
+                    <input
+                        type="file"
+                        id="vehicle_image"
+                        name="vehicle_image"
+                        accept=".jpg,.jpeg,.png"
+                        required
+                    >
+
+                    <div id="file-name"></div>
+
+                </label>
+
+                <button type="submit" class="process-button">
+                    <span>⌗</span>
+                    Detect Number Plate
+                    <span>→</span>
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- PROCESSING RESULTS -->
+
+        {% if original_image %}
+
+        <section class="results-section" id="results">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">IMAGE ANALYSIS</span>
+                    <h2>Processing Results</h2>
+                    <p>Individual outputs from each processing stage.</p>
+                </div>
+
+                <span class="step-label">STEP 02–06</span>
+            </div>
+
+            <div class="result-grid">
+
+                <div class="result-card">
+                    <span class="result-number">01</span>
+                    <h3>Original Image</h3>
+                    <p>Uploaded vehicle image</p>
+                    <img src="{{ original_image }}" alt="Original">
+                </div>
+
+                <div class="result-card">
+                    <span class="result-number">02</span>
+                    <h3>Grayscale Conversion</h3>
+                    <p>Black and white conversion</p>
+                    <img src="{{ grayscale_image }}" alt="Grayscale">
+                </div>
+
+                <div class="result-card">
+                    <span class="result-number">03</span>
+                    <h3>Gaussian Blur</h3>
+                    <p>Noise reduction processing</p>
+                    <img src="{{ blur_image }}" alt="Blur">
+                </div>
+
+                <div class="result-card">
+                    <span class="result-number">04</span>
+                    <h3>Edge Detection</h3>
+                    <p>Canny edge detection</p>
+                    <img src="{{ edges_image }}" alt="Edges">
+                </div>
+
+                <div class="result-card">
+                    <span class="result-number">05</span>
+                    <h3>Number Plate Crop</h3>
+                    <p>Detected plate region</p>
+
+                    {% if plate_image %}
+                    <img src="{{ plate_image }}" alt="Plate">
+                    {% else %}
+                    <div class="not-detected">
+                        Number plate not detected
+                    </div>
+                    {% endif %}
+                </div>
+
+            </div>
+
+            <div class="extraction-card">
+
+                <span class="eyebrow">FINAL RECOGNITION</span>
+
+                <h2>Extracted Number Plate</h2>
+
+                <div class="plate-output">
+                    {{ extracted_text }}
+                </div>
+
+                <p>Text extracted using Tesseract OCR</p>
+
+            </div>
+
+        </section>
+
+        {% endif %}
+
+
+        <footer>
+            <p>PlateVision © 2026</p>
+            <p>Powered by Python · OpenCV · Tesseract OCR</p>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+
+const fileInput = document.getElementById("vehicle_image");
+const fileName = document.getElementById("file-name");
+const dropZone = document.querySelector(".drop-zone");
+
+fileInput.addEventListener("change", function() {
+
+    if (this.files.length > 0) {
+        fileName.textContent = "Selected: " + this.files[0].name;
+    }
+
+});
+
+dropZone.addEventListener("dragover", function(event) {
+    event.preventDefault();
+    this.classList.add("dragging");
+});
+
+dropZone.addEventListener("dragleave", function() {
+    this.classList.remove("dragging");
+});
+
+dropZone.addEventListener("drop", function(event) {
+
+    event.preventDefault();
+    this.classList.remove("dragging");
+
+    if (event.dataTransfer.files.length > 0) {
+        fileInput.files = event.dataTransfer.files;
+        fileInput.dispatchEvent(new Event("change"));
+    }
+
+});
+
+</script>
+
+</body>
+</html>
